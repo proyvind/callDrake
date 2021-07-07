@@ -1,0 +1,115 @@
+<resources>
+    <string name="app_name">Regjistrues Zëri</string>
+
+    <string-array name="source_text">
+        <item>Automatik (përzgjedhur)</item>
+        <item>Linja e Zërit</item>
+        <item>Mikrofon</item>
+        <item>Përzgjedhur Sistemi</item>
+        <item>VoIP</item>
+        <item>Njohës Zëri</item>
+        <item>Camcorder</item>
+        <item>System RAW</item>
+    </string-array>
+
+    <string-array name="sample_rate_text">
+        <item>48 kHz</item>
+        <item>44.1 kHz (CD)</item>
+        <item>32 kHz</item>
+        <item>22 kHz</item>
+        <item>16 kHz (përzgjedhur)</item>
+        <item>11 kHz</item>
+        <item>8 kHz (telefon)</item>
+    </string-array>
+
+    <string-array name="delete_text">
+        <item>Mbaj të gjitha regjistrimet</item>
+        <item>older than week</item>
+        <item>më të vjetra se një javë</item>
+        <item>më të vjetra se 1 muaj</item>
+        <item>më të vjetra se 3 muaj</item>
+        <item>më të vjetra se 6 muaj</item>
+    </string-array>
+
+    <string-array name="format_text">
+        <item>2017-02-01 09.08.01.wav</item>
+        <item>20170201T090801.wav</item>
+        <item>1512340435 [Phone].wav</item>
+        <item>2017-02-01 09.08.01 ↓↑ [Caller ID].wav</item>
+    </string-array>
+
+    <string-array name="themes_text">
+        <item>Temë e bardhë</item>
+        <item>Temë e zezë</item>
+    </string-array>
+
+    <string-array name="channels_text">
+        <item>Mono (përzgjedhur)</item>
+        <item>Stereo</item>
+    </string-array>
+
+    <string name="action_settings">Cilësimet</string>
+    <string name="call_recording">Regjistrimi i Telefonatës</string>
+    <string name="no_folder_app">Nuk ka aplikacion me folder vieë</string>
+    <string name="hold_by_call">pause (hold by call)</string>
+    <string name="encoding">enkodimi</string>
+    <string name="pause">pause</string>
+    <string name="edit">modifikim</string>
+    <string name="recording">regjistrim</string>
+    <string name="encoding_title">Modifikim ...</string>
+    <string name="recording_title">Regjistrim</string>
+    <string name="title_header">%1$s bosh ~ %2$s të mbetur</string>
+    <string name="open_recording_folder">Hap Direktorinë e Regjistrimit</string>
+    <string name="recording_list_is_empty">Drejtoria e Regjistrimit është Bosh\n\nKontrollo \'Regjistrimi i Telefonatës\' për Fillimin e Regjistrimit të Telefonatës </string>
+
+    <string name="source_default">(Përzgjedhur)</string>
+    <string name="source_mic">(Mikrofoni)</string>
+    <string name="source_line">(Linja Telefonike)</string>
+
+    <string name="call_recordings_support">Ndihma për regjistrimin e Zërit</string>
+    <string name="call_recordings_support_text">Shumica e celularëve nuk kanë regjistrim me cilësi të lartë të zërit që vjen nga telefonata. Për mundësimin e regjistrimit të zërit, instalo firmëare me burim të hapur, dhe zgjidh mundësi enkodimi të ndryshme (ogg, MediaRecorder…), burime të tjera zëri (linjë telefonike, mikrofon, VoIP) ose bëji root celularit.</string>
+    <string name="recordings_quality">Cilësia e Regjistrimit</string>
+    <string name="recordings_quality_text">Nëse celulari juaj nuk ka mundësi për regjistrim zëri të cilësisë së lartë atëherë do tentojë regjistrim me mikrofon (Dëgjon vetëm një anë të bisedës, ty ose bashkëbiseduesin).</string>
+    <string name="task_managers">Task Managers</string>
+    <string name="task_managers_text">Nëse celulari ka optimizimin e baterisë ose task manager të aktivizuar, shiko mundësinë e mbajtjes së aplikacionit në background (opsionale). Nëse celulari ka optimizimin e baterisë ose task manager të aktivizuar, shiko mundësinë e mbajtjes së aplikacionit në background (opsionale).</string>
+
+    <string name="recording_enabled">Aktivizo Regjistrim</string>
+    <string name="recording_disabled">Çaktivizo Regjstrim</string>
+    <string name="callrecent_auto_save">Ruaj automatikisht nw (%1$d)</string>
+    <string name="calls_out">Dalwse</string>
+    <string name="calls_in">Hyrwse</string>
+    <string name="swve_button">Ruaj</string>
+    <string name="mixer_paths_done">Mikseri i sistemit u konfiguruar. Ju lutem restarto celularin!</string>
+    <string name="mixer_paths_failed">E pamundur tw konfigurohet mikseri i sistemit</string>
+
+    <string name="pref_storage_title">Vendi i ruajtjes</string>
+    <string name="pref_rate_title">Sample Rate</string>
+    <string name="pref_encoding_title">Enkodim</string>
+    <string name="pref_encoding_summary">Formati i zwrit(.wav, .m4a, ...)</string>
+    <string name="pref_mode_title">Mode</string>
+    <string name="pref_mode_summary">Kanalet e Regjistrimit</string>
+    <string name="pref_delete_title">Fshij Regjistrim</string>
+    <string name="pref_nameformat_title">Formati i Emrit</string>
+    <string name="pref_calldialog_title">Raporti i Fundit i Thirrjes</string>
+    <string name="pref_calldialog_summary">Trego riemwrtimin / Tekstin mbas mbarimit tw thirrjes</string>
+    <string name="pref_optimization_title">Çaktivizo Optimizimin e Baterisw</string>
+    <string name="pref_optimization_summary">Ndalo fshirjen e aplikacionit nga memoria</string>
+    <string name="pref_theme_title">Tema e Aplikacionit</string>
+    <string name="pref_theme_summary">Pwrcakto temwn e aplikacionit (zezw / bardhw)</string>
+    <string name="pref_mixerpaths_title">Mikseri i Sistemit Regjistrim Hyrws</string>
+    <string name="pref_mixerpaths_summary">Lejo mikserin e sistemit tw regjistrojw pwr aplikacione tw tjera</string>
+    <string name="pref_recordings">Regjistrimet</string>
+    <string name="pref_advanced">Avancuara</string>
+    <string name="pref_application">Aplikacioni</string>
+    <string name="menu_search">Kwrkim</string>
+    <string name="send_survey">Dwrgo Raport</string>
+    <string name="survey_know_issues">Difekte tw Njohura:</string>
+    <string name="survey_none">Pa raport</string>
+    <string name="survey_bad">Nuk punon</string>
+    <string name="survey_good">Punon</string>
+    <string name="survey_few_issues">Disa probleme tw vogla</string>
+    <string name="survey_view">Shiko raportet</string>
+    <string name="survey_status">Statusi</string>
+    <string name="sort_by_contact_z_a">Kontaktet Z-A</string>
+    <string name="sort_by_contact_a_z">Kontaktet A-Z</string>
+</resources>
