@@ -67,15 +67,15 @@
     <string name="source_line">(Voice Line)</string>
 
     <string name="call_recordings_support">Wsparcie nagrywania rozmów</string>
-    <string name="call_recordings_support_text">Większość telefonów nie wspiera nagrywania rozmów w wyskoej jakości (phone line). Żeby włączyć nagrywanie rozmów, zainstaluj oprogramowanie open-source, wybierz różne kodeki (ogg, MediaRecorder…), różne źródła dźwięku (phone line, mikrofon, VoIP…), lub zrootuj swój telefon.</string>
+    <string name="call_recordings_support_text">Większość telefonów nie wspiera nagrywania rozmów w wysokiej jakości (phone line). Żeby włączyć nagrywanie rozmów, zainstaluj oprogramowanie open-source, wybierz różne kodeki (ogg, MediaRecorder…), różne źródła dźwięku (phone line, mikrofon, VoIP…), lub zrootuj swój telefon.</string>
     <string name="recordings_quality">Jakość nagrań</string>
     <string name="recordings_quality_text">Jeśli Twój telefon nie wspiera nagrywania rozmów w wysokej jakości, aplikacja postara się użyć mikrofonu (możesz słyszeć tylko jedną stronę: siebie lub swojego rozmówcę).</string>
     <string name="task_managers">Menadżer zadań</string>
-    <string name="task_managers_text">Jeśli Twój telefon ma optimalizację baterii bądź menadżera zadań, rozważ ich wyłączenie aby aplikacja mogła działać w tle (opcjonalne)</string>
+    <string name="task_managers_text">Jeśli Twój telefon ma optymalizację baterii bądź menadżera zadań, rozważ ich wyłączenie aby aplikacja mogła działać w tle (opcjonalne)</string>
 
     <string name="recording_enabled">Nagrywanie włączone</string>
     <string name="recording_disabled">Nagrywanie wyłączono</string>
-    <string name="callrecent_auto_save">Automatyczne nagryanie za (%1$d)</string>
+    <string name="callrecent_auto_save">Automatyczne nagrywanie za (%1$d)</string>
     <string name="calls_out">Wychodzące</string>
     <string name="calls_in">Przychodzące</string>
     <string name="save_button">Zapisz</string>
@@ -92,11 +92,11 @@
     <string name="pref_nameformat_title">Nazwa formatu</string>
     <string name="pref_calldialog_title">Okno dialogowe ostatnich połączeń</string>
     <string name="pref_calldialog_summary">Pokaż okno dialogowe zmiany nazwy / ulubionych po zakończeniu rozmowy</string>
-    <string name="pref_optimization_title">Wyłącz optimalizację baterii</string>
+    <string name="pref_optimization_title">Wyłącz optymalizację baterii</string>
     <string name="pref_optimization_summary">Zapobiegaj usunięciu aplikacji z pamięci RAM</string>
     <string name="pref_theme_title">Wygląd aplikacji</string>
     <string name="pref_theme_summary">Wybierz motyw aplikacji (ciemny / jasny)</string>
-    <string name="pref_mixerpaths_title">Systemowy mikser Incall Recording</string>
+    <string name="pref_mixerpaths_title">Nagrywanie przez mikser systemowy podczas rozmowy</string>
     <string name="pref_mixerpaths_summary">Zezwól mikserowi systemowemu na nagrywanie rozmów ze standardowych aplikacji</string>
     <string name="pref_recordings">Nagrania</string>
     <string name="pref_advanced">Zaawansowane</string>
