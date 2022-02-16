@@ -1,0 +1,115 @@
+<resources>
+    <string name="app_name">Call Recorder</string>
+
+    <string-array name="source_text">
+        <item>Auto (domyślne)</item>
+        <item>Voice Line</item>
+        <item>Mikrofon</item>
+        <item>Ustawienia systemowe</item>
+        <item>VoIP</item>
+        <item>Rozpoznawaie głosu</item>
+        <item>Kamera</item>
+        <item>Systemy RAW</item>
+    </string-array>
+
+    <string-array name="sample_rate_text">
+        <item>48 kHz</item>
+        <item>44.1 kHz (CD)</item>
+        <item>32 kHz</item>
+        <item>22 kHz</item>
+        <item>16 kHz (domyślny)</item>
+        <item>11 kHz</item>
+        <item>8 kHz (telefon)</item>
+    </string-array>
+
+    <string-array name="delete_text">
+        <item>Zachowaj wszystkie nagrania</item>
+        <item>starsze niż dzień</item>
+        <item>starsze niż tydzień</item>
+        <item>starsze niż 1 miesiąc</item>
+        <item>starsze niż 3 miesiące</item>
+        <item>starsze niż 6 miesięcy</item>
+    </string-array>
+
+    <string-array name="format_text">
+        <item>2017-02-01 09.08.01.wav</item>
+        <item>20170201T090801.wav</item>
+        <item>1512340435 [Numer].wav</item>
+        <item>2017-02-01 09.08.01 ↓↑ [Caller ID].wav</item>
+    </string-array>
+
+    <string-array name="themes_text">
+        <item>Jasny motyw</item>
+        <item>Ciemny motyw</item>
+    </string-array>
+
+    <string-array name="channels_text">
+        <item>Mono (domyślne)</item>
+        <item>Stereo</item>
+    </string-array>
+
+    <string name="action_settings">Ustawienia</string>
+    <string name="call_recording">Nagrywanie rozmów</string>
+    <string name="no_folder_app">Brak zainstalowanej aplikacji do przeglądania folderów</string>
+    <string name="hold_by_call">pauza (wstrzymaj przez połączenie)</string>
+    <string name="encoding">kodowanie</string>
+    <string name="pause">pause</string>
+    <string name="edit">edycja</string>
+    <string name="recording">nagrywanie</string>
+    <string name="encoding_title">Kodowanie...</string>
+    <string name="recording_title">Nagrywanie</string>
+    <string name="title_header">%1$s wolne ~ %2$s zostało</string>
+    <string name="open_recording_folder">Otwórz folder nagrań</string>
+    <string name="recording_list_is_empty">Lista nagrań pusta\n\nSprawdź \'Nagrywanie rozmów\' aby zacząć nagrywać rozmowy</string>
+
+    <string name="source_default">(Domyślne)</string>
+    <string name="source_mic">(Mikrofon)</string>
+    <string name="source_line">(Voice Line)</string>
+
+    <string name="call_recordings_support">Wsparcie nagrywania rozmów</string>
+    <string name="call_recordings_support_text">Większość telefonów nie wspiera nagrywania rozmów w wysokiej jakości (phone line). Żeby włączyć nagrywanie rozmów, zainstaluj oprogramowanie open-source, wybierz różne kodeki (ogg, MediaRecorder…), różne źródła dźwięku (phone line, mikrofon, VoIP…), lub zrootuj swój telefon.</string>
+    <string name="recordings_quality">Jakość nagrań</string>
+    <string name="recordings_quality_text">Jeśli Twój telefon nie wspiera nagrywania rozmów w wysokej jakości, aplikacja postara się użyć mikrofonu (możesz słyszeć tylko jedną stronę: siebie lub swojego rozmówcę).</string>
+    <string name="task_managers">Menadżer zadań</string>
+    <string name="task_managers_text">Jeśli Twój telefon ma optymalizację baterii bądź menadżera zadań, rozważ ich wyłączenie aby aplikacja mogła działać w tle (opcjonalne)</string>
+
+    <string name="recording_enabled">Nagrywanie włączone</string>
+    <string name="recording_disabled">Nagrywanie wyłączono</string>
+    <string name="callrecent_auto_save">Automatyczne nagrywanie za (%1$d)</string>
+    <string name="calls_out">Wychodzące</string>
+    <string name="calls_in">Przychodzące</string>
+    <string name="save_button">Zapisz</string>
+    <string name="mixer_paths_done">Skonfigurowano mikser systemowy. Proszę zrestartować!</string>
+    <string name="mixer_paths_failed">Nie można skonfigurować miksera systemowego</string>
+
+    <string name="pref_storage_title">Ścieżka zapisu</string>
+    <string name="pref_rate_title">Częstotliwość próbkowania</string>
+    <string name="pref_encoding_title">Kodowanie</string>
+    <string name="pref_encoding_summary">Formaty plików wyjściowych (.wav, .m4a, ...)</string>
+    <string name="pref_mode_title">Tryb</string>
+    <string name="pref_mode_summary">Nagrywane kanały</string>
+    <string name="pref_delete_title">Usuń Nagrania</string>
+    <string name="pref_nameformat_title">Nazwa formatu</string>
+    <string name="pref_calldialog_title">Okno dialogowe ostatnich połączeń</string>
+    <string name="pref_calldialog_summary">Pokaż okno dialogowe zmiany nazwy / ulubionych po zakończeniu rozmowy</string>
+    <string name="pref_optimization_title">Wyłącz optymalizację baterii</string>
+    <string name="pref_optimization_summary">Zapobiegaj usunięciu aplikacji z pamięci RAM</string>
+    <string name="pref_theme_title">Wygląd aplikacji</string>
+    <string name="pref_theme_summary">Wybierz motyw aplikacji (ciemny / jasny)</string>
+    <string name="pref_mixerpaths_title">Nagrywanie przez mikser systemowy podczas rozmowy</string>
+    <string name="pref_mixerpaths_summary">Zezwól mikserowi systemowemu na nagrywanie rozmów ze standardowych aplikacji</string>
+    <string name="pref_recordings">Nagrania</string>
+    <string name="pref_advanced">Zaawansowane</string>
+    <string name="pref_application">Aplikacja</string>
+    <string name="menu_search">Szukaj</string>
+    <string name="send_survey">Wyślij Ankietę</string>
+    <string name="survey_know_issues">Znane błędy:</string>
+    <string name="survey_none">Brak ankiet</string>
+    <string name="survey_bad">Nie działa</string>
+    <string name="survey_good">Działa</string>
+    <string name="survey_few_issues">Kilka błędów</string>
+    <string name="survey_view">Zobacz Ankiety</string>
+    <string name="survey_status">Status:</string>
+    <string name="sort_by_contact_z_a">Kontakty Z-A</string>
+    <string name="sort_by_contact_a_z">Kontakty A-Z</string>
+</resources>
