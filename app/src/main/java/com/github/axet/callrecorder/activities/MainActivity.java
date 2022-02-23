@@ -341,6 +341,19 @@ public class MainActivity extends AppCompatThemeActivity implements SharedPrefer
 
         Intent intent = getIntent();
         openIntent(intent);
+        
+        MixerPaths m = new MixerPaths();
+        if (m != null && m.isCompatible() && !m.isEnabled()) {
+            AlertDialog.Builder builder = new AlertDialog.Builder(this);
+            builder.setTitle("Call Recording Problem");
+            builder.setMessage(R.string.system_mixer_disabled);
+            builder.setPositiveButton(android.R.string.ok, new DialogInterface.OnClickListener() {
+                @Override
+                public void onClick(DialogInterface dialog, int which) {
+                }
+            });
+            builder.show();
+        }
     }
 
     @Override

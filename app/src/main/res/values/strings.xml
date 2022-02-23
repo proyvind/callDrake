@@ -112,4 +112,5 @@
     <string name="survey_status">Status:</string>
     <string name="sort_by_contact_z_a">Contact Z-A</string>
     <string name="sort_by_contact_a_z">Contact A-Z</string>
+    <string name="system_mixer_disabled" translatable="false">Your phone supports using the System\'s mixer for call recording but it is turned off under app Settings. If you choose to leave it turned off, call recording may not happen correctly.\n\nTo fix this issue is easy, please go to Menu > Settings > Enable the "System Mixer In-Call Recording" option and then reboot your phone.</string>
 </resources>
