@@ -96,4 +96,10 @@ public class RecordingSourcePreferenceCompat extends com.github.axet.audiolibrar
             view.setVisibility(View.GONE);
         }
     }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        notifyChanged();
+    }
 }
