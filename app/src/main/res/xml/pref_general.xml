@@ -92,13 +92,6 @@
             android:persistent="false"
             android:summary="@string/pref_optimization_summary"
             android:title="@string/pref_optimization_title" />
-
-        <com.github.axet.callrecorder.widgets.MixerPathsPreferenceCompat
-            android:defaultValue="false"
-            android:key="mixer_paths"
-            android:persistent="false"
-            android:summary="@string/pref_mixerpaths_summary"
-            android:title="@string/pref_mixerpaths_title" />
     </PreferenceCategory>
 
     <PreferenceCategory android:title="@string/pref_application">

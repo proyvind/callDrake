@@ -193,7 +193,8 @@ public class SettingsActivity extends AppCompatSettingsThemeActivity implements 
             OptimizationPreferenceCompat optimization = (OptimizationPreferenceCompat) findPreference(CallApplication.PREFERENCE_OPTIMIZATION);
             optimization.onResume();
             MixerPathsPreferenceCompat mix = (MixerPathsPreferenceCompat) findPreference(CallApplication.PREFERENCE_MIXERPATHS);
-            mix.onResume();
+            if (mix != null) // if removed
+                mix.onResume();
             RecordingSourcePreferenceCompat source = (RecordingSourcePreferenceCompat) findPreference(CallApplication.PREFERENCE_SOURCE);
             source.onResume();
         }

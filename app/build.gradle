@@ -3,13 +3,13 @@ apply plugin: 'com.github.axet.dxplugin'
 
 android {
     compileSdkVersion 30
-
+    ndkVersion '16.1.4479499' // stripReleaseDebugSymbols
     defaultConfig {
         applicationId "com.github.axet.callrecorder"
         minSdkVersion 9
-        targetSdkVersion 30
-        versionCode 225
-        versionName "1.8.4"
+        targetSdkVersion 31
+        versionCode 226
+        versionName "1.8.5"
     }
     signingConfigs {
         release {
@@ -65,7 +65,7 @@ clean.doLast {
 preBuild.dependsOn fetch
 
 dependencies {
-    implementation 'com.github.axet:android-audio-library:1.1.14' // implementation project(':android-audio-library')
+    implementation 'com.github.axet:android-audio-library:1.1.18' // implementation project(':android-audio-library')
     implementation "org.apache.commons:commons-csv:1.5"
     assets('com.google.android.exoplayer:exoplayer:2.7.3') { exclude group: 'com.android.support' }
 }
