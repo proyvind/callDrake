@@ -8,8 +8,8 @@ android {
         applicationId "com.github.axet.callrecorder"
         minSdkVersion 9
         targetSdkVersion 31
-        versionCode 226
-        versionName "1.8.5"
+        versionCode 227
+        versionName "1.8.6"
     }
     signingConfigs {
         release {
@@ -65,7 +65,7 @@ clean.doLast {
 preBuild.dependsOn fetch
 
 dependencies {
-    implementation 'com.github.axet:android-audio-library:1.1.18' // implementation project(':android-audio-library')
+    implementation 'com.github.axet:android-audio-library:1.1.19' // implementation project(':android-audio-library')
     implementation "org.apache.commons:commons-csv:1.5"
     assets('com.google.android.exoplayer:exoplayer:2.7.3') { exclude group: 'com.android.support' }
 }
