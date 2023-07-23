@@ -551,11 +551,11 @@ public class RecordingService extends PersistentService implements SharedPrefere
 
         PendingIntent main = PendingIntent.getService(this, 0,
                 new Intent(this, RecordingService.class).setAction(SHOW_ACTIVITY),
-                PendingIntent.FLAG_UPDATE_CURRENT);
+                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
 
         PendingIntent pe = PendingIntent.getService(this, 0,
                 new Intent(this, RecordingService.class).setAction(STOP_BUTTON),
-                PendingIntent.FLAG_UPDATE_CURRENT);
+                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
 
         RemoteNotificationCompat.Builder builder = new RemoteNotificationCompat.Builder(this, R.layout.notifictaion);
 
@@ -591,7 +591,7 @@ public class RecordingService extends PersistentService implements SharedPrefere
 
     @SuppressLint("RestrictedApi")
     public Notification buildPersistent(Notification when) {
-        PendingIntent main = PendingIntent.getActivity(this, 0, new Intent(this, MainActivity.class), PendingIntent.FLAG_UPDATE_CURRENT);
+        PendingIntent main = PendingIntent.getActivity(this, 0, new Intent(this, MainActivity.class), PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
 
         RemoteNotificationCompat.Builder builder = new RemoteNotificationCompat.Low(this, R.layout.notifictaion);
 

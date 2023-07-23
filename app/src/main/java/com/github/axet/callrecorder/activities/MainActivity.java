@@ -707,6 +707,8 @@ public class MainActivity extends AppCompatThemeActivity implements SharedPrefer
             fab_stop.setVisibility(View.INVISIBLE);
         } else {
             String text = phone;
+            if (text == null)
+                text = "";
             if (!text.isEmpty())
                 text += " - ";
             text += CallApplication.formatDuration(this, sec * 1000);
