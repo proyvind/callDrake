@@ -284,6 +284,8 @@ public class RecordingService extends PersistentService implements SharedPrefere
                 setPhone(intent.getStringExtra(TelephonyManager.EXTRA_INCOMING_NUMBER), incoming.call);
             if (a.equals(Intent.ACTION_NEW_OUTGOING_CALL))
                 setPhone(intent.getStringExtra(Intent.EXTRA_PHONE_NUMBER), CallApplication.CALL_OUT);
+            if (a.equals(CALLSCREEN))
+                setPhone(intent.getStringExtra("phone"), intent.getStringExtra("call"));
         }
     }
 
@@ -960,7 +962,8 @@ public class RecordingService extends PersistentService implements SharedPrefere
                         if (start) {
                             try {
                                 recorder.stop();
-                            } catch (RuntimeException e) { // https://stackoverflow.com/questions/16221866
+                            } catch (
+                                    RuntimeException e) { // https://stackoverflow.com/questions/16221866
                                 Storage.delete(RecordingService.this, call.targetUri);
                                 Post(RecordingService.this, e);
                             }

@@ -8,8 +8,8 @@ android {
         applicationId "com.github.axet.callrecorder"
         minSdkVersion 9
         targetSdkVersion 31
-        versionCode 228
-        versionName "1.8.7"
+        versionCode 229
+        versionName "1.8.8"
     }
     signingConfigs {
         release {
