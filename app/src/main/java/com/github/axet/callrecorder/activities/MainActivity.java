@@ -67,6 +67,7 @@ import com.github.axet.callrecorder.app.MixerPaths;
 import com.github.axet.callrecorder.app.Recordings;
 import com.github.axet.callrecorder.app.Storage;
 import com.github.axet.callrecorder.app.SurveysReader;
+import com.github.axet.callrecorder.services.PhoneCallScreening;
 import com.github.axet.callrecorder.services.RecordingService;
 import com.github.axet.callrecorder.widgets.MixerPathsPreferenceCompat;
 
@@ -87,6 +88,7 @@ public class MainActivity extends AppCompatThemeActivity implements SharedPrefer
     public static String SURVEY_URL_VIEW = "https://axet.gitlab.io/android-call-recorder/?m=%MANUFACTURER%&d=%MODEL%";
 
     public static final int RESULT_CALL = 1;
+    public static final int RESULT_SCREEN = 2;
 
     public static final String[] MUST = new String[]{
             Manifest.permission.RECORD_AUDIO,
@@ -424,6 +426,10 @@ public class MainActivity extends AppCompatThemeActivity implements SharedPrefer
                     resumeCall = item;
                     return true;
                 }
+                if (!PhoneCallScreening.isEnabled(this)) {
+                    PhoneCallScreening.request(this, RESULT_SCREEN);
+                    return true;
+                }
                 RecordingService.setEnabled(this, item.isChecked());
                 return true;
             case R.id.action_show_folder:
@@ -671,6 +677,9 @@ public class MainActivity extends AppCompatThemeActivity implements SharedPrefer
                         resumeCall = null;
                     }
                 }
+                if (!PhoneCallScreening.isEnabled(this))
+                    PhoneCallScreening.request(this, RESULT_SCREEN);
+                break;
         }
     }
 

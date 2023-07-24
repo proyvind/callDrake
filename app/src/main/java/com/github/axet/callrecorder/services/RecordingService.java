@@ -1,6 +1,8 @@
 package com.github.axet.callrecorder.services;
 
+import android.Manifest;
 import android.annotation.SuppressLint;
+import android.annotation.TargetApi;
 import android.app.Notification;
 import android.app.PendingIntent;
 import android.content.BroadcastReceiver;
@@ -9,6 +11,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.SharedPreferences;
+import android.content.pm.PackageManager;
 import android.database.Cursor;
 import android.media.AudioFormat;
 import android.media.AudioRecord;
@@ -22,7 +25,11 @@ import android.os.PowerManager;
 import android.preference.PreferenceManager;
 import android.provider.BaseColumns;
 import android.provider.ContactsContract;
+import android.support.annotation.NonNull;
 import android.support.annotation.Nullable;
+import android.support.v4.content.ContextCompat;
+import android.telecom.Call;
+import android.telecom.CallScreeningService;
 import android.telephony.PhoneNumberUtils;
 import android.telephony.PhoneStateListener;
 import android.telephony.TelephonyManager;
@@ -80,6 +87,7 @@ public class RecordingService extends PersistentService implements SharedPrefere
     public static String SHOW_ACTIVITY = RecordingService.class.getCanonicalName() + ".SHOW_ACTIVITY";
     public static String PAUSE_BUTTON = RecordingService.class.getCanonicalName() + ".PAUSE_BUTTON";
     public static String STOP_BUTTON = RecordingService.class.getCanonicalName() + ".STOP_BUTTON";
+    public static String CALLSCREEN = RecordingService.class.getCanonicalName() + ".CALLSCREEN";
 
     Handler handle = new Handler();
 
@@ -257,6 +265,7 @@ public class RecordingService extends PersistentService implements SharedPrefere
             filters = new IntentFilter();
             filters.addAction(TelephonyManager.ACTION_PHONE_STATE_CHANGED);
             filters.addAction(Intent.ACTION_NEW_OUTGOING_CALL);
+            filters.addAction(CALLSCREEN);
         }
 
         public void register(Context context) {
@@ -282,16 +291,35 @@ public class RecordingService extends PersistentService implements SharedPrefere
         public boolean wasRinging;
         public boolean startedByCall;
         public TelephonyManager tm;
+        @TargetApi(31)
+        public TelephonyCallback e;
+
+        @TargetApi(31)
+        public class TelephonyCallback extends android.telephony.TelephonyCallback implements android.telephony.TelephonyCallback.CallStateListener {
+            @Override
+            public void onCallStateChanged(int i) {
+                PhoneStateChangeListener.this.onCallStateChanged(i, "");
+            }
+        }
 
         public PhoneStateChangeListener() {
             tm = (TelephonyManager) getSystemService(Context.TELEPHONY_SERVICE);
         }
 
-        public void register() {
-            tm.listen(this, PhoneStateListener.LISTEN_CALL_STATE);
+        public void create() {
+            Context context = RecordingService.this;
+            TelephonyManager tm = (TelephonyManager) context.getSystemService(Context.TELEPHONY_SERVICE);
+            if (Build.VERSION.SDK_INT >= 31 && getApplicationInfo().targetSdkVersion >= 31) {
+                if (ContextCompat.checkSelfPermission(context, Manifest.permission.READ_PHONE_STATE) == PackageManager.PERMISSION_GRANTED) {
+                    e = new TelephonyCallback();
+                    tm.registerTelephonyCallback(getMainExecutor(), e);
+                }
+            } else {
+                tm.listen(this, PhoneStateListener.LISTEN_CALL_STATE);
+            }
         }
 
-        public void unregister() {
+        public void close() {
             tm.listen(pscl, PhoneStateListener.LISTEN_NONE);
         }
 
@@ -381,7 +409,7 @@ public class RecordingService extends PersistentService implements SharedPrefere
         deleteOld();
 
         pscl = new PhoneStateChangeListener();
-        pscl.register();
+        pscl.create();
 
         state = new PhoneStateReceiver();
         state.register(this);
@@ -513,7 +541,7 @@ public class RecordingService extends PersistentService implements SharedPrefere
         }
 
         if (pscl != null) {
-            pscl.unregister();
+            pscl.close();
             pscl = null;
         }
     }
