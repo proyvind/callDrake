@@ -1,8 +1,6 @@
 package com.github.axet.callrecorder.services;
 
-import android.Manifest;
 import android.annotation.SuppressLint;
-import android.annotation.TargetApi;
 import android.app.Notification;
 import android.app.PendingIntent;
 import android.content.BroadcastReceiver;
@@ -11,7 +9,6 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.SharedPreferences;
-import android.content.pm.PackageManager;
 import android.database.Cursor;
 import android.media.AudioFormat;
 import android.media.AudioRecord;
@@ -25,13 +22,8 @@ import android.os.PowerManager;
 import android.preference.PreferenceManager;
 import android.provider.BaseColumns;
 import android.provider.ContactsContract;
-import android.support.annotation.NonNull;
 import android.support.annotation.Nullable;
-import android.support.v4.content.ContextCompat;
-import android.telecom.Call;
-import android.telecom.CallScreeningService;
 import android.telephony.PhoneNumberUtils;
-import android.telephony.PhoneStateListener;
 import android.telephony.TelephonyManager;
 import android.util.Log;
 import android.view.View;
@@ -45,6 +37,7 @@ import com.github.axet.androidlibrary.preferences.OptimizationPreferenceCompat;
 import com.github.axet.androidlibrary.widgets.RemoteNotificationCompat;
 import com.github.axet.androidlibrary.widgets.Toast;
 import com.github.axet.audiolibrary.app.RawSamples;
+import com.github.axet.audiolibrary.app.Recordings;
 import com.github.axet.audiolibrary.app.Sound;
 import com.github.axet.audiolibrary.encoders.Factory;
 import com.github.axet.audiolibrary.encoders.FileEncoder;
@@ -289,78 +282,9 @@ public class RecordingService extends PersistentService implements SharedPrefere
         }
     }
 
-    class PhoneStateChangeListener extends PhoneStateListener {
-        public boolean wasRinging;
-        public boolean startedByCall;
-        public TelephonyManager tm;
-        @TargetApi(31)
-        public TelephonyCallback e;
-
-        @TargetApi(31)
-        public class TelephonyCallback extends android.telephony.TelephonyCallback implements android.telephony.TelephonyCallback.CallStateListener {
-            @Override
-            public void onCallStateChanged(int i) {
-                PhoneStateChangeListener.this.onCallStateChanged(i, "");
-            }
-        }
-
-        public PhoneStateChangeListener() {
-            tm = (TelephonyManager) getSystemService(Context.TELEPHONY_SERVICE);
-        }
-
-        public void create() {
-            Context context = RecordingService.this;
-            TelephonyManager tm = (TelephonyManager) context.getSystemService(Context.TELEPHONY_SERVICE);
-            if (Build.VERSION.SDK_INT >= 31 && getApplicationInfo().targetSdkVersion >= 31) {
-                if (ContextCompat.checkSelfPermission(context, Manifest.permission.READ_PHONE_STATE) == PackageManager.PERMISSION_GRANTED) {
-                    e = new TelephonyCallback();
-                    tm.registerTelephonyCallback(getMainExecutor(), e);
-                }
-            } else {
-                tm.listen(this, PhoneStateListener.LISTEN_CALL_STATE);
-            }
-        }
-
-        public void close() {
-            tm.listen(pscl, PhoneStateListener.LISTEN_NONE);
-        }
-
-        @Override
-        public void onCallStateChanged(final int s, final String incomingNumber) {
-            Log.d(TAG, "onCallStateChanged");
-            try {
-                switch (s) {
-                    case TelephonyManager.CALL_STATE_RINGING:
-                        setPhone(incomingNumber, CallApplication.CALL_IN);
-                        wasRinging = true;
-                        break;
-                    case TelephonyManager.CALL_STATE_OFFHOOK:
-                        setPhone(incomingNumber, incoming.call);
-                        if (thread == null) { // handling restart while current call
-                            begin(wasRinging);
-                            startedByCall = true;
-                        }
-                        break;
-                    case TelephonyManager.CALL_STATE_IDLE:
-                        if (startedByCall) {
-                            if (tm.getCallState() != TelephonyManager.CALL_STATE_OFFHOOK) // current state maybe differed from queued (s) one
-                                finish();
-                            else
-                                return; // fast clicking. new call already stared. keep recording. do not reset startedByCall
-                        } else {
-                            if (storage.recordingPending()) // handling restart after call finished
-                                finish();
-                            else if (storage.recordingNextPending()) // only call encodeNext if we have next encoding
-                                encodingNext();
-                        }
-                        wasRinging = false;
-                        startedByCall = false;
-                        incoming = new CallInfo();
-                        break;
-                }
-            } catch (RuntimeException e) {
-                Error(RecordingService.this, e);
-            }
+    public static class PhoneStateChangeListener extends Recordings.PhoneStateChangeListener {
+        public PhoneStateChangeListener(Context context) {
+            super(context);
         }
     }
 
@@ -410,7 +334,52 @@ public class RecordingService extends PersistentService implements SharedPrefere
 
         deleteOld();
 
-        pscl = new PhoneStateChangeListener();
+        pscl = new PhoneStateChangeListener(this) {
+            @Override
+            public void ringing(String incomingNumber) {
+                try {
+                    setPhone(incomingNumber, CallApplication.CALL_IN);
+                } catch (RuntimeException e) {
+                    Error(RecordingService.this, e);
+                }
+            }
+
+            @Override
+            public void callAnswer(String incomingNumber) {
+                try {
+                    setPhone(incomingNumber, incoming.call);
+                    if (thread == null) { // handling restart while current call
+                        begin(wasRinging);
+                        offHook = true;
+                    }
+                } catch (RuntimeException e) {
+                    Error(RecordingService.this, e);
+                }
+            }
+
+            @Override
+            public void callOff() {
+                try {
+                    if (offHook) {
+                        TelephonyManager tm = (TelephonyManager) context.getSystemService(Context.TELEPHONY_SERVICE);
+                        if (tm.getCallState() != TelephonyManager.CALL_STATE_OFFHOOK) // current state maybe differed from queued (s) one
+                            finish();
+                        else
+                            return; // fast clicking. new call already stared. keep recording. do not reset startedByCall
+                    } else {
+                        if (storage.recordingPending()) // handling restart after call finished
+                            finish();
+                        else if (storage.recordingNextPending()) // only call encodeNext if we have next encoding
+                            encodingNext();
+                    }
+                    wasRinging = false;
+                    offHook = false;
+                    incoming = new CallInfo();
+                } catch (RuntimeException e) {
+                    Error(RecordingService.this, e);
+                }
+            }
+        };
         pscl.create();
 
         state = new PhoneStateReceiver();
