@@ -73,6 +73,7 @@ import com.github.axet.callrecorder.widgets.MixerPathsPreferenceCompat;
 
 import org.apache.commons.csv.CSVRecord;
 
+import java.io.IOException;
 import java.util.Arrays;
 import java.util.Locale;
 
@@ -203,7 +204,7 @@ public class MainActivity extends AppCompatThemeActivity implements SharedPrefer
 
     @Override
     public int getAppTheme() {
-        return CallApplication.getTheme(this, R.style.RecThemeLight_NoActionBar, R.style.RecThemeDark_NoActionBar);
+        return CallApplication.getTheme(this, R.style.RecThemeLight_NoActionBar, R.style.RecThemeDark_NoActionBar, R.style.RecThemeDarkBlack_NoActionBar);
     }
 
     @SuppressLint("RestrictedApi")
@@ -578,7 +579,7 @@ public class MainActivity extends AppCompatThemeActivity implements SharedPrefer
 
         try {
             storage.migrateLocalStorage();
-        } catch (RuntimeException e) {
+        } catch (IOException | RuntimeException e) {
             ErrorDialog.Error(this, e);
         }
 
@@ -648,7 +649,7 @@ public class MainActivity extends AppCompatThemeActivity implements SharedPrefer
                 if (Storage.permitted(this, MUST)) {
                     try {
                         storage.migrateLocalStorage();
-                    } catch (RuntimeException e) {
+                    } catch (IOException | RuntimeException e) {
                         ErrorDialog.Error(this, e);
                     }
                     recordings.load(false, null);
