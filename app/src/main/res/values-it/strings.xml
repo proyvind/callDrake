@@ -1,0 +1,115 @@
+<resources>
+    <string name="app_name">Call Recorder</string>
+
+    <string-array name="source_text">
+        <item>Auto (default)</item>
+        <item>Linea voce</item>
+        <item>Microfono</item>
+        <item>Default del sistema</item>
+        <item>VoIP</item>
+        <item>Riconoscimento vocale</item>
+        <item>Videocamera</item>
+        <item>Sistema RAW</item>
+    </string-array>
+
+    <string-array name="sample_rate_text">
+        <item>48 kHz</item>
+        <item>44.1 kHz (CD)</item>
+        <item>32 kHz</item>
+        <item>22 kHz</item>
+        <item>16 kHz (default)</item>
+        <item>11 kHz</item>
+        <item>8 kHz (telefono)</item>
+    </string-array>
+
+    <string-array name="delete_text">
+        <item>Mantieni tutte le registrazioni</item>
+        <item>più vecchie di un giorno</item>
+        <item>più vecchie di una settimana</item>
+        <item>più vecchie di un mese</item>
+        <item>più vecchie di 3 mesi</item>
+        <item>più vecchie di 6 mesi</item>
+    </string-array>
+
+    <string-array name="format_text">
+        <item>2017-02-01 09.08.01.wav</item>
+        <item>20170201T090801.wav</item>
+        <item>1512340435 [Phone].wav</item>
+        <item>2017-02-01 09.08.01 ↓↑ [Caller ID].wav</item>
+    </string-array>
+
+    <string-array name="channels_text">
+        <item>Mono (default)</item>
+        <item>Stereo</item>
+    </string-array>
+
+    <string name="accessibility_service_label">Call Recorder</string>
+    <string name="accessibility_service_description">Per permettere di registrare le telefonate su dispositivi Android 10+, abilita questo servizio.</string>
+
+    <string name="action_settings">Impostazioni</string>
+    <string name="call_recording">Registra Telefonate</string>
+    <string name="no_folder_app">Nessuna applicazione per gestire le cartelle risulta installata</string>
+    <string name="hold_by_call">pausa (chiamata in attesa)</string>
+    <string name="encoding">codifica</string>
+    <string name="pause">pausa</string>
+    <string name="edit">modifica</string>
+    <string name="recording">registra</string>
+    <string name="encoding_title">Codifica...</string>
+    <string name="recording_title">Registra</string>
+    <string name="title_header">%1$s libero ~ %2$s rimasto</string>
+    <string name="open_recording_folder">Apri cartella delle registrazioni</string>
+    <string name="recording_list_is_empty">La lista delle registrazioni è vuota\n\nControlla \'Registra Telefonate\' per iniziare a registrare le chiamate</string>
+
+    <string name="source_default">(Default)</string>
+    <string name="source_mic">(Microfono)</string>
+    <string name="source_line">(Linea voce)</string>
+
+    <string name="call_recordings_support">supporto per registrare le telefonate</string>
+    <string name="call_recordings_support_text">La maggior parte dei telefoni non supportano la registrazione di chiamate ad alta qualità (linea voce). Per abilitare la registrazione delle telefonate, installa un firmware open-source, cambia opzione di codifica (ogg, MediaRecorder…), usa una fonte audio differente (linea voce, microfono, VoIP…), o esegui il root al telefono.</string>
+    <string name="recordings_quality">Qualità delle registrazioni</string>
+    <string name="recordings_quality_text">Se il tuo telefono non supporta la registrazione delle chiamate ad alta qualità, l'applicazione proverà ad usare il microfono (potrai sentire solo un lato della chiamata: tu o il tuo interlocutore).</string>
+    <string name="task_managers">Gestione Processi</string>
+    <string name="task_managers_text">Se il tuo telefono ha l'ottimizzazione della batteria o la gestione dei processi abilitata, considera la loro disabilitazione per mantenere attiva l'applicazione nello sfondo (opzionale)</string>
+
+    <string name="recording_enabled">Registrazione abilitata</string>
+    <string name="recording_disabled">Registrazione disabilitata</string>
+    <string name="callrecent_auto_save">Salvataggio automatico in (%1$d)</string>
+    <string name="calls_out">Uscita</string>
+    <string name="calls_in">Ingresso</string>
+    <string name="save_button">Salva</string>
+    <string name="mixer_paths_done">Mixer di sistema configurato. Riavvia per favore!</string>
+    <string name="mixer_paths_failed">Impossibile configurare il mixer di sistema</string>
+
+    <string name="pref_storage_title">Cartella di salvataggio</string>
+    <string name="pref_rate_title">Frequenza di campionamento</string>
+    <string name="pref_encoding_title">Codifica</string>
+    <string name="pref_encoding_summary">Formato di salvataggio files (.wav, .m4a, ...)</string>
+    <string name="pref_mode_title">Modalità</string>
+    <string name="pref_mode_summary">Canali di registrazione</string>
+    <string name="pref_delete_title">Cancella le registrazioni</string>
+    <string name="pref_nameformat_title">Formato nome</string>
+    <string name="pref_calldialog_title">Finestra di dialogo ultima telefonata</string>
+    <string name="pref_calldialog_summary">Mostra finestra rinomina / preferito al termine della telefonata</string>
+    <string name="pref_optimization_title">Disabilita ottimizzazione batteria</string>
+    <string name="pref_optimization_summary">Previeni la rimozione dell'app dalla memoria</string>
+    <string name="pref_theme_title">Tema</string>
+    <string name="pref_theme_summary">Imposta tema (scuro / chiaro)</string>
+    <string name="pref_mixerpaths_title">Mixer di Sistema Registrazione Chiamata</string>
+    <string name="pref_mixerpaths_summary">Permetti al mixer di sistema la registrazione delle chiamte delle applicazioni comuni</string>
+    <string name="pref_recordings">Registrazoni</string>
+    <string name="pref_advanced">Avanzato</string>
+    <string name="pref_application">Applicazione</string>
+    <string name="menu_search">Cerca</string>
+    <string name="send_survey">Invia sondaggio</string>
+    <string name="survey_know_issues">Difetti conosciuti:</string>
+    <string name="survey_none">Nessun sondaggio</string>
+    <string name="survey_bad">Non funzionante</string>
+    <string name="survey_good">Funzionante</string>
+    <string name="survey_few_issues">Qualche errore</string>
+    <string name="survey_view">Visualizza sondaggio</string>
+    <string name="survey_status">Stato:</string>
+    <string name="sort_by_contact_z_a">Contatto Z-A</string>
+    <string name="sort_by_contact_a_z">Contatto A-Z</string>
+    <string name="enabled">Abilitato</string>
+    <string name="disabled">Disabilitato</string>
+</resources>
