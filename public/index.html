@@ -89,7 +89,7 @@
     $('#all').attr("href", url);
 
     var query = new google.visualization.Query(spreadsheetUrl);
-    query.setQuery(spreadsheetSelect);
+    query.setQuery(`${spreadsheetSelect} ORDER BY UPPER(C), UPPER(D)`);
     query.send(function(response) {
       var html = `<form>
       <fieldset data-role="controlgroup" data-type="horizontal">
