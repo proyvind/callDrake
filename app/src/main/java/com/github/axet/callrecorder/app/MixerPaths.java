@@ -24,6 +24,7 @@ public class MixerPaths {
     public static final Pattern MIXER_PATHS = Pattern.compile(Storage.wildcard("mixer_paths*.xml"));
     public static final Pattern VOC_REC = Pattern.compile("VOC_REC.*value=\"(\\d+)\"");
     public static final String VENDOR = "/vendor";
+    public static final String REMOUNT_ROOT = SuperUser.BIN_MOUNT + " -o remount,rw /";
     public static final String REMOUNT_VENDOR = SuperUser.BIN_MOUNT + " -o remount,rw " + VENDOR;
 
     public static final String PATH = find(MIXER_PATHS, SuperUser.SYSTEM + SuperUser.ETC, VENDOR + SuperUser.ETC, SuperUser.ETC);
@@ -66,14 +67,48 @@ public class MixerPaths {
         }
     }
 
-    public void save() {
+    public void saveXml() {
         SuperUser.Commands args = new SuperUser.Commands();
-        if (PATH.startsWith(VENDOR) && new MountInfo().findMount(new File(VENDOR)) != null)
-            args.add(REMOUNT_VENDOR);
-        else
-            args.add(SuperUser.REMOUNT_SYSTEM);
         args.add(MessageFormat.format(SuperUser.CAT_TO, PATH, xml.trim()));
         SuperUser.su(args).must();
+    }
+
+    public void save() {
+        boolean tryAgain = false;
+        SuperUser.Commands args;
+        try {
+            args = new SuperUser.Commands();
+            args.add(REMOUNT_ROOT);
+            SuperUser.su(args).must();
+            saveXml();
+        } catch (Exception e) {
+            Log.e(TAG, e.getClass().getSimpleName(), e);
+            tryAgain = true;
+        }
+
+        if (tryAgain) {
+            try {
+                tryAgain = false;
+                args = new SuperUser.Commands();
+                args.add(SuperUser.REMOUNT_SYSTEM);
+                SuperUser.su(args).must();
+                saveXml();
+            } catch (Exception e) {
+                Log.e(TAG, e.getClass().getSimpleName(), e);
+                tryAgain = true;
+            }
+        }
+
+        if (tryAgain && PATH.startsWith(VENDOR) && new MountInfo().findMount(new File(VENDOR)) != null) {
+            try {
+                args = new SuperUser.Commands();
+                args.add(REMOUNT_VENDOR);
+                SuperUser.su(args).must();
+                saveXml();
+            } catch (Exception e) {
+                Log.e(TAG, e.getClass().getSimpleName(), e);
+            }
+        }
     }
 
     public void save(boolean b) {
