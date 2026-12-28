@@ -910,6 +910,7 @@ public class RecordingService extends PersistentService implements SharedPrefere
                     wlcpu.acquire();
 
                     boolean start = false;
+                    boolean finalized = false;
                     try {
                         Thread.sleep(2000); // sleep after prepare, some devices requires to record opponent side
                         recorder.start();
@@ -931,6 +932,7 @@ public class RecordingService extends PersistentService implements SharedPrefere
                         if (start) {
                             try {
                                 recorder.stop();
+                                finalized = true;
                             } catch (
                                     RuntimeException e) { // https://stackoverflow.com/questions/16221866
                                 Storage.delete(RecordingService.this, call.targetUri);
@@ -939,7 +941,8 @@ public class RecordingService extends PersistentService implements SharedPrefere
                         }
                         recorder.release();
                     }
-                    handle.post(save);
+                    if (finalized)
+                        handle.post(save);
                 }
             };
             thread.start();
